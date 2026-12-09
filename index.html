@@ -584,7 +584,7 @@ const SCN={
 'share-items':()=>productScene('items',{bg:'#f1ece4',t1:'나눔: 전자레인지 · 스탠드 · 행거',t2:'산격동 직접 가져가기'}),
 'card-open':()=>textCard({bg:'#ff6a3d',fg:'#ffffff',acc:'#ffe08a',kicker:'경북대 인근 시범 운영',title:'자취 생활,\n이제 자꾸 하세요',lines:['원룸 청소·정리 예약','생필품 소분 공동구매','우리 동네 자취 커뮤니티'],foot:'@jakku.official'}),
 'card-coupon':()=>textCard({bg:'#1d1d1f',fg:'#ffffff',acc:'#ff6a3d',kicker:'신규 가입 혜택',title:'청소 서비스\n5,000원 쿠폰',lines:['가입하면 바로 지급','첫 예약에 자동 적용','12월 31일까지'],foot:'@jakku.official'}),
-'card-plus':()=>textCard({bg:'#fff1e8',fg:'#2b1a12',acc:'#ff6a3d',kicker:'출시 예정',title:'자꾸 플러스\n월 4,900원',lines:['정기 청소 10% 할인','공동구매 문앞배송 무료','생필품 재구매 알림'],foot:'@jakku.official'}),
+'card-plus':()=>textCard({bg:'#fff1e8',fg:'#2b1a12',acc:'#ff6a3d',kicker:'출시 예정',title:'자꾸 플러스\n월 4,900원',lines:['정기 청소 10% 할인','공동구매 문앞배송 무료','매달 생필품 할인쿠폰'],foot:'@jakku.official'}),
 'card-clean':()=>textCard({bg:'#e6f2ec',fg:'#173b30',acc:'#2f8f6b',kicker:'클린메이트 산격점',title:'겨울철 원룸\n청소 체크리스트',lines:['창틀 결로 매일 닦기','하루 두 번 10분 환기','욕실 실리콘 곰팡이 점검','보일러 필터 청소','가습기 물통 매일 세척'],foot:'@cleanmate.sangyeok'}),
 'card-recycle':()=>textCard({bg:'#edf3e2',fg:'#22351a',acc:'#5f8f3a',kicker:'복현동 분리수거 요정',title:'헷갈리는\n분리수거 정리',lines:['배달 용기 → 헹궈서 플라스틱','영수증 → 일반쓰레기','아이스팩 → 일반쓰레기','택배 상자 → 테이프 떼고 종이'],foot:'@hyunwoo.bh'}),
 'card-budget':()=>textCard({bg:'#fff8df',fg:'#2d2a14',acc:'#e0a100',kicker:'아라의 자취 가계부',title:'11월\n생활비 결산',lines:['식비 280,000원','생필품 42,000원','통신 33,000원','공과금 71,000원','합계 426,000원'],foot:'@ara.saves'}),
@@ -714,7 +714,7 @@ const SEED_POSTS=[
  P('s16','minjun_cooks',['food-ramen'],7300,143,'자취꿀팁','대현동','라면 공동구매 40봉 받은 날 기념 계란 라면\n8봉씩 나눠서 한 봉에 700원꼴이에요.\n#자취요리 #공동구매 #라면'),
  P('s17','dohyun.1room',['gb-detergent'],7500,44,'공동구매','복현동','세탁세제 3L 리필을 750mL씩 소분해요. 큰 통 사면 자리만 차지해서… 한 자리 남았습니다!\n#공동구매 #세제 #소분',{gb:'gb3'}),
  P('s18','taeyang.desk',['desk-night'],8800,377,'방꾸미기','복현동','밤 버전. 모니터 뒤 간접등 하나로 방 전체 분위기 정리됨\n#데스크테리어 #자취방'),
- P('s19','jakku.official',['card-plus'],9000,121,'공지','산격동','자꾸 플러스를 준비하고 있어요.\n월 4,900원으로 정기 청소 10% 할인, 공동구매 문앞배송 무료, 생필품 재구매 알림까지. 원하는 혜택이 있다면 댓글로 알려 주세요!\n#자꾸 #자꾸플러스'),
+ P('s19','jakku.official',['card-plus'],9000,121,'공지','산격동','자꾸 플러스를 준비하고 있어요.\n월 4,900원으로 정기 청소 10% 할인, 공동구매 문앞배송 무료, 매달 생필품 할인쿠폰까지. 원하는 혜택이 있다면 댓글로 알려 주세요!\n#자꾸 #자꾸플러스'),
  P('s20','yerin.plants',['plant-2'],10300,198,'방꾸미기','산격동','스킨답서스 줄기 잘라서 물꽂이 했더니 화분이 두 개가 됐어요. 식물은 나눔도 가능!\n#식물집사 #물꽂이 #나눔'),
  P('c1','sumin.25',[],70,12,'동네질문','산격동','북문 근처에 늦게까지 하는 코인세탁방 있을까요? 이불 빨래하려는데 원룸 세탁기로는 무리네요 ㅠㅠ'),
  P('c2','eunji.chimsan',['food-ramen'],260,88,'동네맛집','침산동','침산동 시장 안쪽 칼국수집, 혼자 가도 눈치 안 보이고 보리밥까지 같이 나와요. 겨울엔 여기만 한 데가 없어요.\n#동네맛집 #혼밥'),
@@ -1090,7 +1090,7 @@ function cleanView(){
  const a=meA();const my=S.me?S.data.bookings.filter(b=>b.author===S.me).sort((x,y)=>x.date.localeCompare(y.date)):[];
  const parts=PARTNERS.map(p=>({...p,d:km(area().dong,p.dong||'산격동')})).sort((x,y)=>x.d-y.d);
  return`<div class="pg"><div class="card"><div class="phead"><div><h1>청소·정리 예약</h1><p>${esc(area().dong)} 근처 제휴 파트너가 원룸 크기에 맞춰 방문해요. 가격은 원룸(6~8평) 기준이에요.</p></div></div></div>
- <div class="plusb"><div><h2>자꾸 플러스 ${isPlus()?'이용 중':'월 4,900원'}</h2><p>정기 청소 10% 할인 · 공동구매 문앞배송 무료 · 생필품 재구매 알림</p></div><button class="btn" data-act="plus">${isPlus()?'구독 관리':'구독 시작하기'}</button></div>
+ <div class="plusb"><div><h2>자꾸 플러스 ${isPlus()?'이용 중':'월 4,900원'}</h2><p>정기 청소 10% 할인 · 공동구매 문앞배송 무료 · 매달 생필품 할인쿠폰</p></div><button class="btn" data-act="plus">${isPlus()?'구독 관리':'구독 시작하기'}</button></div>
  ${a?.coupon?`<div class="card coupon">${ic('ticket',24)}<div><b>신규 가입 쿠폰 5,000원</b> 사용 가능 · 첫 예약에 자동 적용돼요</div></div>`:!S.me?`<div class="card coupon">${ic('ticket',24)}<div>지금 가입하면 <b>청소 서비스 5,000원 쿠폰</b>을 드려요</div></div>`:''}
  ${my.length?`<div class="card"><h2 class="sec">내 예약</h2>${my.map(b=>{const s=SERVICES.find(x=>x.id===b.svc),pt=PARTNERS.find(x=>x.id===b.partner);const past=dleft(b.date)<0;return`<div class="bk"><span class="ico">${ic('cal',22)}</span><div class="n"><b>${esc(s?.name||'청소')}</b><span class="sub">${mdw(parseYmd(b.date))} ${esc(b.time)} · ${esc(pt?.name||'')} · ${won(b.total)}</span><div class="st-ok">${past?'이용 완료':'예약 확정'}</div></div>${past?'':`<button class="btn ghost sm" data-act="cancel-bk" data-id="${esc(b.id)}">취소</button>`}</div>`}).join('')}</div>`:''}
  <div class="card"><h2 class="sec">서비스</h2>${SERVICES.map(s=>`<article class="svc"><img src="${sceneURI(s.k)}" alt=""><div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><span class="pr">${won(s.price)}${s.from?'~':''}</span> <span class="sub">· ${esc(s.dur)}</span></div><button class="btn" data-act="book" data-svc="${s.id}">예약</button></article>`).join('')}</div>
@@ -1211,7 +1211,7 @@ function modalView(){
  if(m.t==='gb')return gbModal(m);
  if(m.t==='gb-new')return gbNewModal(m);
  if(m.t==='book')return bookModal(m);
- if(m.t==='plus')return M('자꾸 플러스',`<div class="sbody"><div class="plusb"><div><h2>월 4,900원</h2><p>언제든 해지할 수 있어요</p></div></div>${[['spark','정기 청소 10% 할인','정기 청소와 모든 청소 예약에 자동 적용'],['truck','공동구매 문앞배송 무료','픽업존 대신 집 앞으로 (보통 +1,000원)'],['bell','생필품 재구매 알림','쓰는 주기에 맞춰 공동구매를 먼저 알려 드려요']].map(([i,t,d])=>`<div class="urow"><span class="ico">${ic(i,22)}</span><div class="n"><b>${t}</b><div class="sub">${d}</div></div></div>`).join('')}<button class="btn big${isPlus()?' ghost':''}" data-act="plus-toggle">${isPlus()?'구독 해지하기':'구독 시작하기 (데모)'}</button><p class="note">데모에서는 실제 결제가 이뤄지지 않아요.</p></div>`);
+ if(m.t==='plus')return M('자꾸 플러스',`<div class="sbody"><div class="plusb"><div><h2>월 4,900원</h2><p>언제든 해지할 수 있어요</p></div></div>${[['spark','정기 청소 10% 할인','정기 청소와 모든 청소 예약에 자동 적용'],['truck','공동구매 문앞배송 무료','픽업존 대신 집 앞으로 (보통 +1,000원)'],['bag','매달 생필품 할인쿠폰','매달 1일, 화장지·세제 같은 생필품 공동구매에 쓸 수 있는 할인쿠폰을 드려요']].map(([i,t,d])=>`<div class="urow"><span class="ico">${ic(i,22)}</span><div class="n"><b>${t}</b><div class="sub">${d}</div></div></div>`).join('')}<button class="btn big${isPlus()?' ghost':''}" data-act="plus-toggle">${isPlus()?'구독 해지하기':'구독 시작하기 (데모)'}</button><p class="note">데모에서는 실제 결제가 이뤄지지 않아요.</p></div>`);
  if(m.t==='edit')return editModal(m);
  if(m.t==='create')return createModal(m);
  if(m.t==='story-new')return storyNewModal(m);
